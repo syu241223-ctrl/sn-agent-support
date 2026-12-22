@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNエージェントサポート</title>
+<meta name="claude:search" content="個人事業のホームページ。福岡市の飲食店や小さな会社に向けて、ホームページ制作、来店と売上の見える化、業務効率化AIエージェントの導入支援を紹介する。店先とノートPCのイラスト、サービス紹介、進め方、よくある質問、問い合わせフォームがある。会社案内、ランディングページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;800&family=Noto+Sans+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sea:light-dark(#bfe3ee,#123341);--land:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#eef3f0);
+--brown:light-dark(#a8551b,#e09a5e);--mag:light-dark(#d6127e,#ff5fae);--soft:light-dark(#4a5c66,#a9bcc4);
+--card:light-dark(#ffffff,#132a35);--line:light-dark(#d9d6c4,#24414e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--land);color:var(--ink);font:16.5px/1.8 "Overpass","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Overpass","Noto Sans JP",sans-serif;font-weight:800;line-height:1.2;margin:0}
+h1{font-size:clamp(32px,5.2vw,52px);line-height:1.15}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:.6em}
+h3{font-size:20px;margin-bottom:.4em}
+p{margin:0 0 1em;max-width:38em}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:var(--land);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;width:100%}
+@media(min-width:900px){nav{width:auto}}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--sea)}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--mag);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.cta:focus-visible,nav a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+.hero{background:var(--sea)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lead{font-size:18px;color:var(--ink)}
+.note{font-size:14px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.tags li{background:var(--land);border-radius:999px;padding:4px 14px;font-size:14px}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.svc svg{width:56px;height:56px;margin-bottom:12px}
+.svc ul{margin:0 0 0;padding-left:1.2em}
+.svc li{margin-bottom:4px}
+.svc .for{font-size:14px;color:var(--brown);font-weight:700;margin-bottom:8px}
+.flow{background:var(--ink);color:var(--land)}
+.flow .note{color:light-dark(#a9bcc4,#4a5c66)}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;counter-reset:s}
+.route div{position:relative;padding:20px 18px 20px 0}
+.route div::before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:var(--mag);border:4px solid var(--land);margin-bottom:14px;position:relative;z-index:1}
+.route div::after{content:"";position:absolute;top:29px;left:0;right:0;height:3px;background:var(--mag);opacity:.6}
+.route div:last-child::after{right:auto;width:18px}
+.route b{display:block;font-size:18px;margin-bottom:4px}
+@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr)}.route div{padding:0 0 22px 36px}.route div::before{position:absolute;left:0;top:4px;margin:0}.route div::after{top:0;bottom:0;left:8px;right:auto;width:3px;height:auto}}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px}
+.steps li{border-top:4px solid var(--brown);padding-top:14px}
+.steps .t{font-weight:800;font-size:18px;display:block;margin-bottom:4px}
+.price{background:var(--sea)}
+.ptable{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+.ptable th,.ptable td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.ptable th{font-size:14px;color:var(--soft);font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.promise{list-style:none;margin:0;padding:0}
+.promise li{padding:12px 0 12px 32px;border-bottom:1px solid var(--line);position:relative}
+.promise li::before{content:"";position:absolute;left:4px;top:20px;width:14px;height:8px;border-left:3px solid var(--brown);border-bottom:3px solid var(--brown);transform:rotate(-45deg)}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+details p{margin:0 0 12px}
+form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,textarea,select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--land);color:var(--ink);min-height:44px;width:100%}
+textarea{min-height:130px;resize:vertical}
+#msg{margin:0;font-weight:700;color:var(--brown)}
+footer{background:var(--ink);color:var(--land);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 16px;padding-inline-start:calc(16px + 7em);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <a class="logo" href="#top" aria-label="SNエージェントサポート トップへ">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--ink)"/><path d="M9 21c3 3 13 3 16-2M10 13c3-4 11-4 14 0" stroke="var(--sea)" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="19" r="3" fill="var(--mag)"/></svg>
+      SNエージェントサポート
+    </a>
+    <nav aria-label="ページ内リンク">
+      <a href="#service">サービス</a><a href="#flow">AIでできること</a><a href="#steps">進め方</a><a href="#price">料金</a><a href="#about">事業者情報</a><a href="#contact">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band hero" id="top">
+  <div class="in">
+    <div>
+      <ul class="tags"><li>福岡市</li><li>飲食店・小売店</li><li>士業・小さな会社</li></ul>
+      <h1>お店と小さな会社の、毎日の手間をAIで減らします。</h1>
+      <p class="lead" style="margin-top:20px">ホームページ作りから、メールや予定の整理を手伝うAIエージェントの導入まで、ひとりで相談に乗り、使えるところまで一緒に整えます。</p>
+      <p><a class="cta" href="#contact">無料で相談する</a></p>
+      <p class="note">2027年1月開業予定。初回のご相談は無料です。</p>
+    </div>
+    <svg viewBox="0 0 560 440" role="img" aria-label="店先のイラスト。カウンターのノートPCでAIエージェントがメールを読み、予定とタスクに振り分けている">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sea)"/><stop offset="1" stop-color="var(--land)"/></linearGradient>
+        <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d3b4a"/><stop offset="1" stop-color="#13242e"/></linearGradient>
+      </defs>
+      <!-- far hills -->
+      <path d="M0 250 C80 200 150 215 220 235 S380 190 460 215 S540 230 560 220 V440 H0Z" fill="var(--land)" opacity=".55"/>
+      <!-- building -->
+      <rect x="40" y="70" width="330" height="300" rx="6" fill="var(--card)"/>
+      <rect x="40" y="70" width="330" height="300" rx="6" fill="none" stroke="var(--line)" stroke-width="2"/>
+      <rect x="320" y="70" width="50" height="300" fill="var(--ink)" opacity=".06"/>
+      <!-- awning -->
+      <path d="M28 96 H382 L370 140 H40Z" fill="var(--brown)"/>
+      <g fill="var(--land)" opacity=".9"><path d="M68 96 h30 l-4 44 h-30z"/><path d="M128 96 h30 l-4 44 h-30z"/><path d="M188 96 h30 l-4 44 h-30z"/><path d="M248 96 h30 l-4 44 h-30z"/><path d="M308 96 h30 l-4 44 h-30z"/></g>
+      <path d="M40 140 H370 v8 H40z" fill="var(--ink)" opacity=".15"/>
+      <!-- sign -->
+      <rect x="120" y="36" width="170" height="44" rx="8" fill="var(--ink)"/>
+      <text x="205" y="65" text-anchor="middle" font-size="18" font-weight="800" fill="var(--land)" font-family="Noto Sans JP, sans-serif">本日のおすすめ</text>
+      <!-- noren -->
+      <rect x="70" y="160" width="120" height="70" fill="var(--ink)"/>
+      <path d="M110 160 v70 M150 160 v70" stroke="var(--land)" stroke-width="3"/>
+      <circle cx="130" cy="192" r="12" fill="none" stroke="var(--land)" stroke-width="3"/>
+      <!-- door -->
+      <rect x="70" y="230" width="120" height="140" fill="var(--sea)"/>
+      <path d="M130 230 v140" stroke="var(--line)" stroke-width="3"/>
+      <!-- window with menu -->
+      <rect x="215" y="165" width="130" height="120" rx="4" fill="var(--sea)"/>
+      <rect x="230" y="180" width="100" height="90" rx="3" fill="var(--land)"/>
+      <path d="M242 198 h60 M242 214 h76 M242 230 h50 M242 246 h68" stroke="var(--soft)" stroke-width="4" stroke-linecap="round"/>
+      <!-- ground -->
+      <rect x="0" y="370" width="560" height="70" fill="var(--brown)" opacity=".18"/>
+      <ellipse cx="420" cy="404" rx="130" ry="14" fill="var(--ink)" opacity=".15"/>
+      <!-- counter -->
+      <rect x="300" y="330" width="250" height="16" rx="3" fill="var(--brown)"/>
+      <rect x="315" y="346" width="10" height="56" fill="var(--brown)" opacity=".8"/><rect x="525" y="346" width="10" height="56" fill="var(--brown)" opacity=".8"/>
+      <!-- laptop -->
+      <path d="M330 330 L360 214 H530 L500 330Z" fill="#0b1820"/>
+      <path d="M338 324 L365 220 H522 L495 324Z" fill="url(#scr)"/>
+      <rect x="310" y="328" width="220" height="8" rx="3" fill="#9aa8b0"/>
+      <!-- screen content: mail -> sort -->
+      <g font-family="Noto Sans JP, sans-serif" font-size="12" font-weight="700">
+        <rect x="370" y="262" width="58" height="26" rx="4" fill="#eef3f0"/>
+        <text x="399" y="280" text-anchor="middle" fill="#13242e">メール</text>
+        <path d="M428 275 C440 275 440 244 456 244 M428 275 H452 M428 275 C440 275 440 306 446 306" stroke="#ff5fae" stroke-width="3" fill="none"/>
+        <rect x="456" y="232" width="52" height="24" rx="4" fill="#bfe3ee"/><text x="482" y="249" text-anchor="middle" fill="#13242e">予定</text>
+        <rect x="452" y="263" width="52" height="24" rx="4" fill="#fbe0ee"/><text x="478" y="280" text-anchor="middle" fill="#13242e">急ぎ</text>
+        <rect x="446" y="294" width="54" height="24" rx="4" fill="#f3e2d3"/><text x="473" y="311" text-anchor="middle" fill="#13242e">タスク</text>
+      </g>
+      <!-- cup -->
+      <path d="M296 302 h26 l-3 28 h-20z" fill="var(--land)" stroke="var(--ink)" stroke-width="2"/>
+      <path d="M303 296 c-4 -8 6 -10 2 -18 M313 296 c-4 -8 6 -10 2 -18" stroke="var(--soft)" stroke-width="2" fill="none"/>
+      <!-- route line around -->
+      <path d="M190 300 C240 380 270 300 300 318" stroke="var(--mag)" stroke-width="4" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <circle cx="190" cy="300" r="7" fill="var(--mag)"/>
+    </svg>
+  </div>
+</section>
+
+<section class="band" id="service">
+  <div class="in">
+    <h2>3つのサービス</h2>
+    <p>まずホームページでお店を見つけてもらい、次に数字で効果を確かめ、最後に事務の手間をAIに任せる。必要なところだけを選んで頼めます。</p>
+    <div class="grid3" style="margin-top:28px">
+      <article class="svc">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="8" width="48" height="36" rx="5" fill="var(--sea)"/><rect x="4" y="8" width="48" height="9" rx="5" fill="var(--ink)"/><rect x="11" y="23" width="18" height="14" rx="2" fill="var(--brown)"/><path d="M34 25h12M34 31h9" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><path d="M20 50h16" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></svg>
+        <div class="for">飲食店・小売店に</div>
+        <h3>ホームページ制作</h3>
+        <p>営業時間、メニュー、地図、写真をそろえた、スマートフォンで見やすいページを作ります。メニューや写真は、お店で実際にいただきながら確かめて載せます。</p>
+        <ul><li>スマートフォン対応</li><li>メニュー・営業時間の更新もお引き受けします</li><li>地図・予約・SNSへの案内</li></ul>
+      </article>
+      <article class="svc">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 48h44" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><rect x="10" y="30" width="8" height="16" rx="2" fill="var(--sea)"/><rect x="24" y="22" width="8" height="24" rx="2" fill="var(--sea)"/><rect x="38" y="12" width="8" height="34" rx="2" fill="var(--sea)"/><path d="M10 26 L28 16 L44 8" stroke="var(--mag)" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="44" cy="8" r="3.5" fill="var(--mag)"/></svg>
+        <div class="for">ホームページを作ったお店に</div>
+        <h3>来店と売上の見える化</h3>
+        <p>ページの閲覧数と、来店数・売上の動きを並べて、どの発信が効いたかを月ごとにお知らせします。作って終わりにせず、次に何を変えるかを一緒に決めます。</p>
+        <ul><li>閲覧数・来店数・売上の月次レポート</li><li>効果があった発信の振り返り</li><li>次の月の打ち手の提案</li></ul>
+      </article>
+      <article class="svc">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="12" width="20" height="15" rx="3" fill="var(--sea)"/><path d="M4 14 l10 7 l10 -7" stroke="var(--ink)" stroke-width="2.5" fill="none"/><path d="M24 20 C34 20 32 10 40 10 M24 20 C34 20 32 32 40 32" stroke="var(--mag)" stroke-width="3" fill="none"/><rect x="40" y="4" width="13" height="12" rx="2" fill="var(--brown)"/><rect x="40" y="26" width="13" height="12" rx="2" fill="var(--ink)"/><path d="M10 46h36" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg>
+        <div class="for">士業・不動産管理・小売など小さな会社に</div>
+        <h3>業務効率化AIエージェントの導入</h3>
+        <p>メールの仕分け、予定とタスクの登録、定型文書の下書きなど、毎日くり返す事務をAIに任せる仕組みを、お使いのパソコンとアカウントに合わせて整えます。</p>
+        <ul><li>今の仕事の流れの聞き取り</li><li>試しに使える形で導入</li><li>使い方の説明と、導入後の調整</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band flow" id="flow">
+  <div class="in">
+    <h2>AIエージェントでできること：受信メールの整理</h2>
+    <p>「受信メールを確認して」と頼むだけで、AIがメールを読み、急ぎのもの、宿題になっているもの、予定として控えるものに分け、カレンダーとタスクに登録します。代表が自分の仕事で毎日使っている仕組みを、業種を問わず使える形にしてお届けします。</p>
+    <div class="route">
+      <div><b>メールを読む</b>届いたメールを、AIが一通ずつ確認します。</div>
+      <div><b>仕分ける</b>急ぎ・宿題・予定・参考の4つに分けます。</div>
+      <div><b>登録する</b>日時のあるものはカレンダーへ、やることはタスクへ入れます。</div>
+      <div><b>知らせる</b>今日やることを一覧にして見せます。最後の判断は人が行います。</div>
+    </div>
+    <p class="note" style="margin-top:20px">使うカレンダーやメールの種類（Outlook、Googleなど）に合わせて組み立てます。</p>
+  </div>
+</section>
+
+<section class="band" id="steps">
+  <div class="in">
+    <h2>ご依頼の進め方</h2>
+    <ol class="steps">
+      <li><span class="t">無料相談</span>今困っていること、使っている道具、予算をうかがいます。</li>
+      <li><span class="t">ご提案とお見積り</span>何をどこまで作るかと費用を、書面でお出しします。</li>
+      <li><span class="t">試作して確かめる</span>実際の画面や動きを見てもらい、直してから仕上げます。</li>
+      <li><span class="t">公開・導入</span>ホームページの公開、AIエージェントの設定と使い方の説明を行います。</li>
+      <li><span class="t">その後の見直し</span>更新や数字の振り返りを、月ごとにお手伝いします。</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band price" id="price">
+  <div class="in">
+    <h2>料金</h2>
+    <p>料金表は開業に合わせて掲載します。それまでは、ご相談の内容をうかがってお見積りします。</p>
+    <div class="scroll" style="margin-top:20px">
+      <table class="ptable stack">
+        <thead><tr><th>サービス</th><th>費用の形</th><th>料金</th></tr></thead>
+        <tbody>
+          <tr><td>ホームページ制作</td><td>制作費＋月々の保守</td><td>お見積り</td></tr>
+          <tr><td>来店と売上の見える化</td><td>月額</td><td>お見積り</td></tr>
+          <tr><td>業務効率化AIエージェントの導入</td><td>導入費＋月々のサポート</td><td>お見積り</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px">AIのサービスによっては、お客さま側で有料プランの契約が必要になります。必要な場合はご提案の段階でお伝えします。</p>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="in two">
+    <div>
+      <h2>事業者情報</h2>
+      <table class="ptable">
+        <tbody>
+          <tr><th>屋号</th><td>SNエージェントサポート</td></tr>
+          <tr><th>形態</th><td>個人事業</td></tr>
+          <tr><th>開業</th><td>2027年1月（予定）</td></tr>
+          <tr><th>所在地</th><td>福岡県福岡市</td></tr>
+          <tr><th>代表者</th><td>準備中</td></tr>
+          <tr><th>事業内容</th><td>ホームページ制作、来店・売上の分析、業務効率化AIエージェントの導入支援</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2>お約束</h2>
+      <ul class="promise">
+        <li>お預かりした情報の扱いは、契約書に書いてからお引き受けします。</li>
+        <li>できるものは、お客さまのパソコンの中だけで動く形にします。</li>
+        <li>AIの判断をそのまま使わず、最後は人が確かめる流れにします。</li>
+        <li>専門用語を使わずに、使い方を説明します。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <h2>よくある質問</h2>
+    <details><summary>パソコンに詳しくなくても大丈夫ですか</summary><p>大丈夫です。設定はこちらで行い、毎日の使い方だけを覚えていただきます。</p></details>
+    <details><summary>メニューだけ、ページの一部だけの更新も頼めますか</summary><p>頼めます。保守の範囲で、メニューや営業時間の変更をお引き受けします。</p></details>
+    <details><summary>AIにお客さまの情報を渡しても大丈夫ですか</summary><p>どの情報をどのサービスに渡すかを事前に決め、契約書に書きます。渡したくない情報は扱わない形で組み立てます。</p></details>
+    <details><summary>対応できる地域は</summary><p>福岡市内を中心に、対面でうかがいます。オンラインでのご相談もお受けします。</p></details>
+  </div>
+</section>
+
+<section class="band hero" id="contact">
+  <div class="in two">
+    <div>
+      <h2>お問い合わせ</h2>
+      <p>「こんなことはできるか」という段階のご相談で構いません。内容を確かめて、折り返しご連絡します。</p>
+      <p class="note">メールアドレスと電話番号は、開業に合わせてこちらに掲載します。</p>
+    </div>
+    <form id="f" novalidate>
+      <label for="name">お名前<input id="name" name="name" autocomplete="name" required></label>
+      <label for="shop">店名・会社名<input id="shop" name="shop" autocomplete="organization"></label>
+      <label for="kind">ご相談の内容
+        <select id="kind" name="kind">
+          <option>ホームページ制作</option><option>来店と売上の見える化</option><option>業務効率化AIエージェントの導入</option><option>その他</option>
+        </select>
+      </label>
+      <label for="body">ご相談の詳細<textarea id="body" name="body"></textarea></label>
+      <button class="cta" type="submit">送信する</button>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="in">
+    <span>SNエージェントサポート　福岡市</span>
+    <span>© 2027 SNエージェントサポート</span>
+  </div>
+</footer>
+
+<script>
+{
+  const f=document.getElementById('f'),m=document.getElementById('msg');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    m.textContent='送信の受け付けは開業に合わせて始めます。まだ送信されていません。';
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
