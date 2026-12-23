@@ -120,41 +120,30 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sea)"/><stop offset="1" stop-color="var(--land)"/></linearGradient>
         <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d3b4a"/><stop offset="1" stop-color="#13242e"/></linearGradient>
       </defs>
-      <!-- far hills -->
       <path d="M0 250 C80 200 150 215 220 235 S380 190 460 215 S540 230 560 220 V440 H0Z" fill="var(--land)" opacity=".55"/>
-      <!-- building -->
       <rect x="40" y="70" width="330" height="300" rx="6" fill="var(--card)"/>
       <rect x="40" y="70" width="330" height="300" rx="6" fill="none" stroke="var(--line)" stroke-width="2"/>
       <rect x="320" y="70" width="50" height="300" fill="var(--ink)" opacity=".06"/>
-      <!-- awning -->
       <path d="M28 96 H382 L370 140 H40Z" fill="var(--brown)"/>
       <g fill="var(--land)" opacity=".9"><path d="M68 96 h30 l-4 44 h-30z"/><path d="M128 96 h30 l-4 44 h-30z"/><path d="M188 96 h30 l-4 44 h-30z"/><path d="M248 96 h30 l-4 44 h-30z"/><path d="M308 96 h30 l-4 44 h-30z"/></g>
       <path d="M40 140 H370 v8 H40z" fill="var(--ink)" opacity=".15"/>
-      <!-- sign -->
       <rect x="120" y="36" width="170" height="44" rx="8" fill="var(--ink)"/>
       <text x="205" y="65" text-anchor="middle" font-size="18" font-weight="800" fill="var(--land)" font-family="Noto Sans JP, sans-serif">本日のおすすめ</text>
-      <!-- noren -->
       <rect x="70" y="160" width="120" height="70" fill="var(--ink)"/>
       <path d="M110 160 v70 M150 160 v70" stroke="var(--land)" stroke-width="3"/>
       <circle cx="130" cy="192" r="12" fill="none" stroke="var(--land)" stroke-width="3"/>
-      <!-- door -->
       <rect x="70" y="230" width="120" height="140" fill="var(--sea)"/>
       <path d="M130 230 v140" stroke="var(--line)" stroke-width="3"/>
-      <!-- window with menu -->
       <rect x="215" y="165" width="130" height="120" rx="4" fill="var(--sea)"/>
       <rect x="230" y="180" width="100" height="90" rx="3" fill="var(--land)"/>
       <path d="M242 198 h60 M242 214 h76 M242 230 h50 M242 246 h68" stroke="var(--soft)" stroke-width="4" stroke-linecap="round"/>
-      <!-- ground -->
       <rect x="0" y="370" width="560" height="70" fill="var(--brown)" opacity=".18"/>
       <ellipse cx="420" cy="404" rx="130" ry="14" fill="var(--ink)" opacity=".15"/>
-      <!-- counter -->
       <rect x="300" y="330" width="250" height="16" rx="3" fill="var(--brown)"/>
       <rect x="315" y="346" width="10" height="56" fill="var(--brown)" opacity=".8"/><rect x="525" y="346" width="10" height="56" fill="var(--brown)" opacity=".8"/>
-      <!-- laptop -->
       <path d="M330 330 L360 214 H530 L500 330Z" fill="#0b1820"/>
       <path d="M338 324 L365 220 H522 L495 324Z" fill="url(#scr)"/>
       <rect x="310" y="328" width="220" height="8" rx="3" fill="#9aa8b0"/>
-      <!-- screen content: mail -> sort -->
       <g font-family="Noto Sans JP, sans-serif" font-size="12" font-weight="700">
         <rect x="370" y="262" width="58" height="26" rx="4" fill="#eef3f0"/>
         <text x="399" y="280" text-anchor="middle" fill="#13242e">メール</text>
@@ -163,10 +152,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
         <rect x="452" y="263" width="52" height="24" rx="4" fill="#fbe0ee"/><text x="478" y="280" text-anchor="middle" fill="#13242e">急ぎ</text>
         <rect x="446" y="294" width="54" height="24" rx="4" fill="#f3e2d3"/><text x="473" y="311" text-anchor="middle" fill="#13242e">タスク</text>
       </g>
-      <!-- cup -->
       <path d="M296 302 h26 l-3 28 h-20z" fill="var(--land)" stroke="var(--ink)" stroke-width="2"/>
       <path d="M303 296 c-4 -8 6 -10 2 -18 M313 296 c-4 -8 6 -10 2 -18" stroke="var(--soft)" stroke-width="2" fill="none"/>
-      <!-- route line around -->
       <path d="M190 300 C240 380 270 300 300 318" stroke="var(--mag)" stroke-width="4" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>
       <circle cx="190" cy="300" r="7" fill="var(--mag)"/>
     </svg>
@@ -206,7 +193,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 <section class="band flow" id="flow">
   <div class="in">
     <h2>AIエージェントでできること：受信メールの整理</h2>
-    <p>「受信メールを確認して」と頼むだけで、AIがメールを読み、急ぎのもの、宿題になっているもの、予定として控えるものに分け、カレンダーとタスクに登録します。代表が自分の仕事で毎日使っている仕組みを、業種を問わず使える形にしてお届けします。</p>
+    <p>「受信メールを確認して」と頼むだけで、AIがメールを読み、急ぎのもの、宿題になっているもの、予定として控えるもの、参考に残すものに分け、カレンダーとタスクに登録します。代表が自分の仕事で毎日使っている仕組みを、業種を問わず使える形にしてお届けします。</p>
     <div class="route">
       <div><b>メールを読む</b>届いたメールを、AIが一通ずつ確認します。</div>
       <div><b>仕分ける</b>急ぎ・宿題・予定・参考の4つに分けます。</div>
@@ -259,7 +246,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
           <tr><th>開業</th><td>2027年1月（予定）</td></tr>
           <tr><th>所在地</th><td>福岡県福岡市</td></tr>
           <tr><th>代表者</th><td>準備中</td></tr>
-          <tr><th>事業内容</th><td>ホームページ制作、来店・売上の分析、業務効率化AIエージェントの導入支援</td></tr>
+          <tr><th>事業内容</th><td>ホームページ制作、来店と売上の見える化、業務効率化AIエージェントの導入支援</td></tr>
         </tbody>
       </table>
     </div>
@@ -281,7 +268,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
     <details><summary>パソコンに詳しくなくても大丈夫ですか</summary><p>大丈夫です。設定はこちらで行い、毎日の使い方だけを覚えていただきます。</p></details>
     <details><summary>メニューだけ、ページの一部だけの更新も頼めますか</summary><p>頼めます。保守の範囲で、メニューや営業時間の変更をお引き受けします。</p></details>
     <details><summary>AIにお客さまの情報を渡しても大丈夫ですか</summary><p>どの情報をどのサービスに渡すかを事前に決め、契約書に書きます。渡したくない情報は扱わない形で組み立てます。</p></details>
-    <details><summary>対応できる地域は</summary><p>福岡市内を中心に、対面でうかがいます。オンラインでのご相談もお受けします。</p></details>
+    <details><summary>対応できる地域はどこですか</summary><p>福岡市内を中心に、対面でうかがいます。オンラインでのご相談もお受けします。</p></details>
   </div>
 </section>
 
@@ -310,7 +297,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 <footer class="band" style="padding-block:28px">
   <div class="in">
     <span>SNエージェントサポート　福岡市</span>
-    <span>© 2027 SNエージェントサポート</span>
+    <span>© 2026 SNエージェントサポート</span>
   </div>
 </footer>
 
