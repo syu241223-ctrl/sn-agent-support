@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SNエージェントサポート｜福岡市のホームページ制作・AIエージェント導入支援</title>
-<meta name="claude:search" content="個人事業のホームページ。福岡市の飲食店や小さな会社に向けて、ホームページ制作、来店と売上の見える化、業務効率化AIエージェントの導入支援を紹介する。店先とノートPCのイラスト、サービス紹介、進め方、よくある質問、問い合わせフォームがある。会社案内、ランディングページ。">
+<meta name="claude:search" content="個人事業のホームページ。福岡市の飲食店や小さな会社に向けて、ホームページ制作、来店と売上の見える化、業務効率化AIエージェントの導入支援を紹介する。店先とノートPCのイラスト、サービス紹介、AI時代の4つのスキルと3つの知識の解説と自動で切り替わる解説動画、進め方、よくある質問、問い合わせフォームがある。会社案内、ランディングページ。">
 <meta name="description" content="SNエージェントサポートは、福岡市の飲食店・小売店・小さな会社向けに、ホームページ制作、来店と売上の見える化、業務効率化AIエージェントの導入を支援する個人事業です。">
 <link rel="canonical" href="https://syu241223-ctrl.github.io/sn-agent-support/">
 <meta property="og:type" content="website">
@@ -89,6 +89,53 @@ textarea{min-height:130px;resize:vertical}
 footer{background:var(--ink);color:var(--land);font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 16px;padding-inline-start:calc(16px + 7em);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
+.skills h2{margin-bottom:.3em}
+.phase{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,2fr);gap:20px;margin-top:28px;align-items:stretch}
+.ph h3{font-size:22px;display:flex;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:5px solid var(--ink);margin-bottom:16px}
+.ph h3 small{font-size:14px;font-weight:700;color:var(--soft)}
+.ph.ai h3{border-color:var(--mag)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.sk b{display:block;font-size:19px;margin-bottom:4px}
+.sk p{font-size:15px;margin:0 0 12px;min-height:3.4em}
+.num{font-size:clamp(34px,4.4vw,48px);font-weight:800;line-height:1;color:var(--brown);border-top:1px solid var(--line);padding-top:12px}
+.num span{font-size:.5em}
+.cap{font-size:14px;margin:6px 0 2px}
+.src{font-size:13px;color:var(--soft)}
+.src a{color:inherit}
+.aibox{background:var(--sea);border-radius:16px;padding:18px;display:grid;gap:10px;align-content:start}
+.aibox div{background:var(--card);border-radius:10px;padding:10px 14px;font-weight:700}
+@media(max-width:900px){.phase{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.pair{grid-template-columns:minmax(0,1fr)}.sk p{min-height:0}}
+.know{background:var(--ink);color:var(--land);border-radius:16px;padding:clamp(20px,3vw,32px);margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.know .num{color:light-dark(#bfe3ee,#123341);border-color:light-dark(#35505e,#c9d2cc)}
+.know .src{color:light-dark(#a9bcc4,#4a5c66)}
+.know h3{font-size:19px}
+.know p{font-size:15px;margin:0 0 10px}
+.relearn{margin-top:16px;font-size:15px}
+.relearn b{color:var(--brown)}
+.player{margin-top:36px}
+.stage{position:relative;aspect-ratio:2/1;background:var(--ink);color:var(--land);border-radius:16px;overflow:hidden}
+.scene{position:absolute;inset:0;padding:clamp(18px,4vw,48px);display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .6s}
+.scene.on{opacity:1}
+.scene .k{font-size:clamp(13px,1.6vw,16px);color:light-dark(#bfe3ee,#123341);font-weight:700}
+.scene .t{font-size:clamp(22px,4.2vw,44px);font-weight:800;line-height:1.15;margin:.2em 0 .3em}
+.scene .d{font-size:clamp(14px,1.9vw,19px);max-width:30em}
+.scene .n{font-size:clamp(40px,8vw,88px);font-weight:800;line-height:1;color:var(--mag);margin-top:.2em}
+.scene .s{font-size:clamp(11px,1.3vw,13px);opacity:.75;margin-top:.5em}
+.scene.on .n{animation:pop .8s ease-out}
+.track{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.15)}
+.bar{height:100%;width:0;background:var(--mag)}
+.ctl{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.ctl button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;padding:0 16px;cursor:pointer}
+.ctl button:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+#vt{font-size:14px;color:var(--soft)}
+.steps2{position:absolute;top:clamp(12px,2.4vw,24px);left:clamp(18px,4vw,48px);right:clamp(18px,4vw,48px);display:flex;gap:6px;flex-wrap:wrap;z-index:1}
+.steps2 span{font-size:clamp(11px,1.3vw,14px);font-weight:700;padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.7)}
+.steps2 span.on{background:var(--mag);color:#fff}
+@media(min-width:900px){.scene{padding-right:44%}.scene .n{position:absolute;right:6%;top:50%;transform:translateY(-50%);font-size:clamp(90px,11vw,150px);margin:0}.scene .s{max-width:30em}}
+@media(max-width:600px){.stage{aspect-ratio:4/5}.scene{padding-top:64px}}
+@keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.scene{transition:none}.scene.on .n{animation:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -101,7 +148,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
       SNエージェントサポート
     </a>
     <nav aria-label="ページ内リンク">
-      <a href="#service">サービス</a><a href="#flow">AIでできること</a><a href="#steps">進め方</a><a href="#price">料金</a><a href="#about">事業者情報</a><a href="#contact">お問い合わせ</a>
+      <a href="#service">サービス</a><a href="#flow">AIでできること</a><a href="#skills">AI時代のスキル</a><a href="#steps">進め方</a><a href="#price">料金</a><a href="#about">事業者情報</a><a href="#contact">お問い合わせ</a>
     </nav>
   </div>
 </header>
@@ -204,6 +251,66 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
   </div>
 </section>
 
+<section class="band skills" id="skills">
+  <div class="in">
+    <h2>AI時代に欠かせない4つのスキルと3つの知識</h2>
+    <p>AIが「作る」を担うほど、人の仕事はその前と後に移ります。導入のお手伝いでは、道具を入れるだけでなく、この4つのスキルが現場で身につくように進めます。</p>
+
+    <div class="player" aria-label="4つのスキルと3つの知識の解説動画">
+      <div class="stage" id="stage"></div>
+      <div class="ctl">
+        <button type="button" id="vp" aria-label="再生">▶ 再生</button>
+        <button type="button" id="vb" aria-label="前の場面">‹</button>
+        <button type="button" id="vn" aria-label="次の場面">›</button>
+        <span id="vt"></span>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="ph">
+        <h3>作る前 <small>人が考えて渡す</small></h3>
+        <div class="pair">
+          <div class="sk"><b>1 問いを立てる</b><p>何を解決したいのかを、自分の言葉で決める</p>
+            <div class="num">51<span>%</span></div><p class="cap">目的を示してから頼んだ会話の割合</p>
+            <div class="src"><a href="https://academy.claude.com/tutorials/the-ai-fluency-index">Anthropic「AI Fluency Index」2026</a></div></div>
+          <div class="sk"><b>2 任せ方を決める</b><p>AIに渡す仕事と、自分でやる仕事を分ける</p>
+            <div class="num">53<span>%</span></div><p class="cap">作業の前にAIと人の分担を決める人の割合（AIを使いこなす層。それ以外は33%）</p>
+            <div class="src"><a href="https://microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization">Microsoft「Work Trend Index」2026</a></div></div>
+        </div>
+      </div>
+      <div class="ph ai">
+        <h3>作る <small>AI</small></h3>
+        <div class="aibox"><div>文章</div><div>画像</div><div>コード</div><div>調査</div></div>
+      </div>
+      <div class="ph">
+        <h3>作った後 <small>人が見極める</small></h3>
+        <div class="pair">
+          <div class="sk"><b>3 確かめる</b><p>事実と根拠を調べて、誤りや抜けを見つける</p>
+            <div class="num">8.7<span>%</span></div><p class="cap">重要な事実や主張を確かめた会話の割合</p>
+            <div class="src"><a href="https://academy.claude.com/tutorials/the-ai-fluency-index">Anthropic「AI Fluency Index」2026</a></div></div>
+          <div class="sk"><b>4 自分で決める</b><p>使う・直す・捨てるを選んで、責任を持つ</p>
+            <div class="num">86<span>%</span></div><p class="cap">AIの出力を最終回答ではなく出発点として扱う人の割合</p>
+            <div class="src"><a href="https://microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization">Microsoft「Work Trend Index」2026</a></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="know">
+      <div><h3>土台になる3つの知識</h3><p>4つのスキルは、この3つの知識の上に成り立ちます。</p></div>
+      <div><h3>AIの得意と苦手</h3><p>もっともらしい間違いに備える</p>
+        <div class="num">38.8%</div><p class="cap">生成AIを使わない理由が「使い方がわからない」の割合（日本）</p>
+        <div class="src"><a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd111220.html">総務省「情報通信白書」令和8年版</a></div></div>
+      <div><h3>自分の分野の専門知識</h3><p>答えの良し悪しを測る物差しになる</p>
+        <div class="num">2倍超</div><p class="cap">熟練者の作業が確かな成果に至る頻度（初心者との比較）</p>
+        <div class="src"><a href="https://www.anthropic.com/research/claude-code-expertise">Anthropic、Claude Codeの利用分析 2026</a></div></div>
+      <div><h3>情報と権利の守り方</h3><p>機密・個人情報・著作権の扱いを知る</p>
+        <div class="num">3位</div><p class="cap">組織の10大脅威に「AIの利用をめぐるサイバーリスク」が初めて選ばれた順位</p>
+        <div class="src"><a href="https://www.ipa.go.jp/security/10threats/10threats2026.html">IPA「情報セキュリティ10大脅威 2026」</a></div></div>
+    </div>
+    <p class="relearn"><b>学び続けることが前提です。</b>2030年までに、働き手100人のうち59人に学び直しが必要とされています（<a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/digest/">世界経済フォーラム「Future of Jobs Report 2025」</a>）。</p>
+  </div>
+</section>
+
 <section class="band" id="steps">
   <div class="in">
     <h2>ご依頼の進め方</h2>
@@ -301,6 +408,35 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
   </div>
 </footer>
 
+<script>
+{
+  const S=[
+    {p:-1,k:'AI時代に欠かせない',t:'4つのスキルと3つの知識',d:'AIが「作る」を担うほど、人の仕事はその前と後に移ります。'},
+    {p:0,k:'作る前・スキル1',t:'問いを立てる',d:'何を解決したいのかを、自分の言葉で決める。',n:'51%',s:'目的を示してから頼んだ会話の割合（Anthropic 2026）'},
+    {p:0,k:'作る前・スキル2',t:'任せ方を決める',d:'AIに渡す仕事と、自分でやる仕事を分ける。',n:'53%',s:'作業前にAIと人の分担を決める人（AIを使いこなす層。それ以外は33%。Microsoft 2026）'},
+    {p:1,k:'作る',t:'作るのはAI',d:'文章、画像、コード、調査。速く、たくさん作れます。'},
+    {p:2,k:'作った後・スキル3',t:'確かめる',d:'事実と根拠を調べて、誤りや抜けを見つける。',n:'8.7%',s:'重要な事実を確かめた会話の割合（Anthropic 2026）'},
+    {p:2,k:'作った後・スキル4',t:'自分で決める',d:'使う・直す・捨てるを選んで、責任を持つ。',n:'86%',s:'AIの出力を出発点として扱う人の割合（Microsoft 2026）'},
+    {p:3,k:'土台の知識1',t:'AIの得意と苦手',d:'もっともらしい間違いに備える。',n:'38.8%',s:'生成AIを使わない理由「使い方がわからない」（日本。総務省 令和8年版情報通信白書）'},
+    {p:3,k:'土台の知識2',t:'自分の分野の専門知識',d:'答えの良し悪しを測る物差しになる。',n:'2倍超',s:'熟練者が確かな成果に至る頻度、初心者比（Anthropic 2026）'},
+    {p:3,k:'土台の知識3',t:'情報と権利の守り方',d:'機密・個人情報・著作権の扱いを知る。',n:'3位',s:'組織の10大脅威に「AIの利用をめぐるサイバーリスク」が初選出（IPA 2026）'},
+    {p:4,k:'学び続けることが前提',t:'働き手100人中59人に学び直しが必要',d:'2030年までに（世界経済フォーラム 2025）。SNエージェントサポートは、使いながら身につく導入をお手伝いします。'}
+  ];
+  const D=6000,st=document.getElementById('stage'),vp=document.getElementById('vp'),vt=document.getElementById('vt');
+  const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  st.innerHTML=S.map(o=>`<div class="scene"><div class="k">${esc(o.k)}</div><div class="t">${esc(o.t)}</div><div class="d">${esc(o.d)}</div>${o.n?`<div class="n">${esc(o.n)}</div><div class="s">${esc(o.s)}</div>`:''}</div>`).join('')+'<div class="steps2">'+['作る前','作る','作った後','土台の知識','学び続ける'].map(x=>`<span>${x}</span>`).join('')+'</div><div class="track"><div class="bar" id="vbar"></div></div>';
+  const ph=[...st.querySelectorAll('.steps2 span')],sc=[...st.querySelectorAll('.scene')],bar=document.getElementById('vbar');
+  let i=0,t=0,play=false,last=0,raf=0;
+  const show=()=>{sc.forEach((e,j)=>e.classList.toggle('on',j===i));ph.forEach((e,j)=>e.classList.toggle('on',j===S[i].p));vt.textContent=`${i+1} / ${S.length}`;bar.style.width=((i+t/D)/S.length*100)+'%'};
+  const tick=now=>{if(!play)return;t+=now-last;last=now;if(t>=D){t=0;i++;if(i>=S.length){i=0;setPlay(false)}}show();raf=requestAnimationFrame(tick)};
+  const setPlay=p=>{play=p;vp.textContent=p?'❚❚ 一時停止':'▶ 再生';vp.setAttribute('aria-label',p?'一時停止':'再生');if(p){last=performance.now();raf=requestAnimationFrame(tick)}else cancelAnimationFrame(raf)};
+  vp.addEventListener('click',()=>setPlay(!play));
+  document.getElementById('vn').addEventListener('click',()=>{i=(i+1)%S.length;t=0;show()});
+  document.getElementById('vb').addEventListener('click',()=>{i=(i-1+S.length)%S.length;t=0;show()});
+  show();
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){setPlay(true);io.disconnect()}},{threshold:.6});io.observe(st)}
+}
+</script>
 <script>
 {
   const f=document.getElementById('f'),m=document.getElementById('msg');
