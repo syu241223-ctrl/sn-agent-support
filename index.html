@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SNエージェントサポート｜福岡市のホームページ制作・AIエージェント導入支援</title>
-<meta name="claude:search" content="個人事業のホームページ。福岡市の飲食店や小さな会社に向けて、ホームページ制作、来店と売上の見える化、業務効率化AIエージェントの導入支援を紹介する。トップは画面全体の実写の動画で、夜遅くまで事務に追われる人から始まり、AIに任せる作業と人が決めて確かめる作業を経て、明るいうちに帰って家族と過ごし、住宅の町を見渡す場面までを描く。メニューから業務案内、AI時代のスキル、理念、会社概要、お問い合わせに切り替える。夜の色の会社サイト、ランディングページ。">
+<meta name="claude:search" content="個人事業のホームページ。福岡市の飲食店や小さな会社に向けて、ホームページ制作、来店と売上の見える化、業務効率化AIエージェントの導入支援を紹介する。トップは画面全体の実写の動画で、起承転結の4章ごとに色合いと速さが変わり、夜遅くまで事務に追われる人から始まり、AIに任せる作業と人が決めて確かめる作業を経て、明るいうちに帰って家族と過ごし、住宅の町を見渡す場面までを描く。メニューから業務案内、AI時代のスキル、理念、会社概要、お問い合わせに切り替える。夜の色の会社サイト、ランディングページ。">
 <meta name="description" content="SNエージェントサポートは、福岡市の飲食店・小売店・小さな会社向けに、ホームページ制作、来店と売上の見える化、業務効率化AIエージェントの導入を支援する個人事業です。">
 <link rel="canonical" href="https://syu241223-ctrl.github.io/sn-agent-support/">
 <meta property="og:type" content="website">
@@ -36,7 +36,20 @@ body:not(.v-home) #bg{opacity:.35}body:not(.v-home) .cap{opacity:0}
 .cap .w{font-family:"Noto Serif JP",serif;font-weight:900;font-size:clamp(24px,3.6vw,52px);line-break:strict;line-height:1.3;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6)}
 .cap .w .seg{display:inline-block;white-space:nowrap}.cap .w .seg span{display:inline-block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
 .cap .k{display:inline-block;margin-top:12px;font-weight:800;font-size:clamp(13px,1.4vw,16px);color:#fff;background:rgba(255,79,167,.85);border-radius:999px;padding:3px 14px}
-.cap.out .w .seg span,.cap.out .k{opacity:0;transition:opacity .5s}
+.cap.out .w .seg span,.cap.out .k,.cap.out .ch{opacity:0;transition:opacity .5s}
+.cap .ch{display:inline-block;font-family:"Noto Serif JP",serif;font-weight:900;font-size:clamp(15px,1.6vw,20px);color:#fff;border:1.5px solid rgba(255,255,255,.75);border-radius:50%;width:2.1em;height:2.1em;line-height:2em;margin-bottom:12px;animation:rise .8s both}
+.cap[data-ch=ki] .k{background:rgba(70,98,120,.9)}
+.cap[data-ch=ki] .w{color:#dfe8ee;letter-spacing:.04em}
+.cap[data-ch=sho] .k{background:rgba(31,150,180,.9)}
+.cap[data-ch=sho] .w .seg span{animation-duration:.55s}
+.cap[data-ch=ten] .k{background:rgba(232,150,70,.92)}
+.cap[data-ch=ten] .w{text-shadow:0 2px 14px rgba(60,30,0,.55)}
+.cap[data-ch=ketsu] .w{font-size:clamp(28px,4.4vw,64px)}
+.cap[data-ch=ketsu] .k{background:rgba(255,79,167,.88)}
+#shade{transition:background 1.2s}
+#shade[data-ch=ki]{background:linear-gradient(rgba(5,13,24,.6),rgba(5,13,24,.15) 30%,rgba(5,13,24,.2) 55%,rgba(5,13,24,.85))}
+#shade[data-ch=ten]{background:linear-gradient(rgba(11,25,32,.45),rgba(11,25,32,0) 22%,rgba(11,25,32,0) 55%,rgba(40,22,10,.6))}
+#shade[data-ch=ketsu]{background:linear-gradient(rgba(11,25,32,.45),rgba(11,25,32,0) 22%,rgba(11,25,32,0) 50%,rgba(50,20,30,.7))}
 @keyframes rise{from{opacity:0;transform:translateY(.5em);filter:none}to{opacity:1;transform:none}}
 header{position:fixed;top:0;left:0;right:0;z-index:5;background:rgba(11,25,32,.9);border-bottom:1px solid var(--line)}
 header .in{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
@@ -349,28 +362,29 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betwee
 
   /* 背景の動画：日常の困りごとから、家族と過ごせる明日まで（実写） */
   const B=[
-    {w:'今夜も、事務が終わらない。',k:'毎日の手間'},
-    {w:'手間のかかる事務を、AIが引き受ける。',k:'作る：文章・画像・コード・調査'},
-    {w:'何を任せるかは、人が決める。',k:'作る前：問いを立てる・任せ方を決める'},
-    {w:'届いたものを確かめ、使うかを決める。',k:'作った後：確かめる・自分で決める'},
-    {w:'今日は、明るいうちに帰れた。',k:'空いた時間を、大切な人と'},
-    {w:'家族と、同じ食卓を囲む。',k:'暮らしの時間を取り戻す'},
-    {w:'人が決めて、AIが運ぶ。そんな町へ。',k:'SNエージェントサポート'}
+    {w:'今夜も、仕事が終わらない。',k:'毎日の手間',c:'ki'},
+    {w:'手間のかかる事務を、AIが引き受ける。',k:'作る：文章・画像・コード・調査',c:'sho'},
+    {w:'何を任せるかは、人が決める。',k:'作る前：問いを立てる・任せ方を決める',c:'sho'},
+    {w:'届いたものを確かめ、使うかを決める。',k:'作った後：確かめる・自分で決める',c:'sho'},
+    {w:'今日は、明るいうちに帰れた。',k:'空いた時間を、大切な人と',c:'ten'},
+    {w:'家族と、同じ食卓を囲む。',k:'暮らしの時間を取り戻す',c:'ten'},
+    {w:'人が決めて、AIが運ぶ。そんな街へ。',k:'SNエージェントサポート',c:'ketsu'}
   ];
-  const LEN=6,NB=B.length,cap=document.getElementById('cap'),vp=document.getElementById('vp'),vid=document.getElementById('bg');
+  const ST=[0,7,11.3,15.9,20.1,25.6,31],CH={ki:['起',70],sho:['承',28],ten:['転',45],ketsu:['結',60]},NB=B.length,shade=document.getElementById('shade'),cap=document.getElementById('cap'),vp=document.getElementById('vp'),vid=document.getElementById('bg');
   const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let shown=-1;
-  const caption=b=>{if(b===shown)return;shown=b;const had=cap.innerHTML!=='';cap.classList.add('out');
-    setTimeout(()=>{cap.classList.remove('out');let j=0;cap.innerHTML=`<div class="w">${B[b].w.match(/[^、。]+[、。]?/g).map(seg=>`<span class="seg">${[...seg].map(c=>`<span style="animation-delay:${(j++)*45}ms">${esc(c)}</span>`).join('')}</span>`).join('')}</div><div class="k">${esc(B[b].k)}</div>`},had?450:0)};
-  const beat=t=>Math.max(0,Math.min(NB-1,Math.floor((t-.4)/LEN)));
+  const caption=b=>{if(b===shown)return;const nc=B[b].c,newCh=shown<0||B[shown].c!==nc;shown=b;const had=cap.innerHTML!=='';cap.classList.add('out');shade.dataset.ch=nc;
+    const [mark,dl]=CH[nc];
+    setTimeout(()=>{cap.classList.remove('out');cap.dataset.ch=nc;let j=0;cap.innerHTML=`${newCh?`<div class="ch">${mark}</div>`:''}<div class="w">${B[b].w.match(/[^、。]+[、。]?/g).map(seg=>`<span class="seg">${[...seg].map(c=>`<span style="animation-delay:${(j++)*dl}ms">${esc(c)}</span>`).join('')}</span>`).join('')}</div><div class="k">${esc(B[b].k)}</div>`},had?450:0)};
+  const beat=t=>{let b=0;ST.forEach((s,i)=>{if(t+.15>=s)b=i});return b};
   const sync=()=>caption(beat(vid.currentTime||0));
   vid.addEventListener('timeupdate',sync);vid.addEventListener('seeked',sync);
   const setBtn=()=>{const p=!vid.paused;vp.textContent=p?'❚❚':'▶';vp.setAttribute('aria-label',p?'背景の動画を一時停止':'背景の動画を再生')};
   vid.addEventListener('play',setBtn);vid.addEventListener('pause',setBtn);
   vp.addEventListener('click',()=>{if(vid.paused)vid.play().catch(()=>{});else vid.pause()});
   const t0=+new URLSearchParams(location.search).get('t');
-  if(still||t0){vid.removeAttribute('autoplay');vid.pause();const go=()=>{vid.currentTime=still?38:t0;sync()};if(vid.readyState>=1)go();else vid.addEventListener('loadedmetadata',go,{once:true})}
+  if(still||t0){vid.removeAttribute('autoplay');vid.pause();const go=()=>{vid.currentTime=still?36:t0;sync()};if(vid.readyState>=1)go();vid.addEventListener('loadeddata',go,{once:true})}
   else{vid.play().catch(()=>{});}
   caption(still?NB-1:0);setBtn();
 }
