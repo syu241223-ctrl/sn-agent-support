@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SNエージェントサポート｜福岡市のホームページ制作・AIエージェント導入支援</title>
-<meta name="claude:search" content="個人事業のホームページ。福岡市の飲食店や小さな会社に向けて、ホームページ制作、来店と売上の見える化、業務効率化AIエージェントの導入支援を紹介する。店先とノートPCのイラスト、サービス紹介、AI時代の4つのスキルと3つの知識の解説と自動で切り替わる解説動画、進め方、よくある質問、問い合わせフォームがある。会社案内、ランディングページ。">
+<meta name="claude:search" content="個人事業のホームページ。福岡市の飲食店や小さな会社に向けて、ホームページ制作、来店と売上の見える化、業務効率化AIエージェントの導入支援を紹介する。店先とノートPCのイラスト、トップは自動で切り替わる解説動画で、メニューから業務案内、AI時代のスキル、理念、会社概要、お問い合わせに画面を切り替える。会社案内、ランディングページ。">
 <meta name="description" content="SNエージェントサポートは、福岡市の飲食店・小売店・小さな会社向けに、ホームページ制作、来店と売上の見える化、業務効率化AIエージェントの導入を支援する個人事業です。">
 <link rel="canonical" href="https://syu241223-ctrl.github.io/sn-agent-support/">
 <meta property="og:type" content="website">
@@ -136,6 +136,19 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 @media(max-width:600px){.stage{aspect-ratio:4/5}.scene{padding-top:64px}}
 @keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.scene{transition:none}.scene.on .n{animation:none}}
+.kicker{font-size:15px;font-weight:800;color:var(--brown);margin:0 0 10px}
+.homeb{background:var(--sea)}
+.homeb h1{max-width:20em}
+.homeb .lead{margin-top:16px}
+.homeb .player{margin-top:24px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:28px 0 16px}
+.mcard{display:flex;flex-direction:column;gap:4px;background:var(--card);border-radius:14px;padding:18px 20px;text-decoration:none;border:1px solid var(--line);min-height:44px}
+.mcard b{font-size:18px}
+.mcard span{font-size:14px;color:var(--soft)}
+.mcard:hover,.mcard:focus-visible{border-color:var(--mag);outline:none;box-shadow:0 0 0 2px var(--mag)}
+main{min-height:calc(100vh - 150px)}
+main[hidden]{display:none}
+nav a[aria-current=page]{background:var(--ink);color:var(--land)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -143,21 +156,49 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 
 <header>
   <div class="in">
-    <a class="logo" href="#top" aria-label="SNエージェントサポート トップへ">
+    <a class="logo" href="#home" aria-label="SNエージェントサポート トップへ">
       <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--ink)"/><path d="M9 21c3 3 13 3 16-2M10 13c3-4 11-4 14 0" stroke="var(--sea)" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="19" r="3" fill="var(--mag)"/></svg>
       SNエージェントサポート
     </a>
-    <nav aria-label="ページ内リンク">
-      <a href="#service">サービス</a><a href="#flow">AIでできること</a><a href="#skills">AI時代のスキル</a><a href="#steps">進め方</a><a href="#price">料金</a><a href="#about">事業者情報</a><a href="#contact">お問い合わせ</a>
+    <nav aria-label="メニュー">
+      <a href="#home">トップ</a><a href="#business">業務案内</a><a href="#skills">AI時代のスキル</a><a href="#mission">理念</a><a href="#profile">会社概要</a><a href="#contact">お問い合わせ</a>
     </nav>
   </div>
 </header>
 
-<section class="band hero" id="top">
+<main data-view="home">
+<section class="band homeb">
+  <div class="in">
+    <ul class="tags"><li>福岡市</li><li>飲食店・小売店</li><li>士業・小さな会社</li></ul>
+    <h1>お店と小さな会社の、毎日の手間をAIで減らします。</h1>
+    <p class="lead">道具を入れるだけでなく、AIを使いこなす力が現場に残るように。まずは解説動画をご覧ください。</p>
+    <div class="player" aria-label="4つのスキルと3つの知識の解説動画">
+      <div class="stage" id="stage"></div>
+      <div class="ctl">
+        <button type="button" id="vp" aria-label="再生">▶ 再生</button>
+        <button type="button" id="vb" aria-label="前の場面">‹</button>
+        <button type="button" id="vn" aria-label="次の場面">›</button>
+        <span id="vt"></span>
+      </div>
+    </div>
+    <div class="menu">
+      <a class="mcard" href="#business"><b>業務案内</b><span>ホームページ制作、来店と売上の見える化、業務効率化AIエージェントの導入</span></a>
+      <a class="mcard" href="#skills"><b>AI時代のスキル</b><span>4つのスキルと3つの知識を、数字と出典つきで</span></a>
+      <a class="mcard" href="#mission"><b>理念</b><span>大切にしていること</span></a>
+      <a class="mcard" href="#profile"><b>会社概要</b><span>屋号、所在地、事業内容</span></a>
+      <a class="mcard" href="#contact"><b>お問い合わせ</b><span>初回のご相談は無料です</span></a>
+    </div>
+    <p class="note">2027年1月開業予定。</p>
+  </div>
+</section>
+</main>
+<main data-view="business">
+<section class="band hero">
   <div class="in">
     <div>
+      <p class="kicker">業務案内</p>
       <ul class="tags"><li>福岡市</li><li>飲食店・小売店</li><li>士業・小さな会社</li></ul>
-      <h1>お店と小さな会社の、毎日の手間をAIで減らします。</h1>
+      <h2 style="font-size:clamp(30px,4.6vw,48px)">お店と小さな会社の、毎日の手間をAIで減らします。</h2>
       <p class="lead" style="margin-top:20px">ホームページ作りから、メールや予定の整理を手伝うAIエージェントの導入まで、ひとりで相談に乗り、使えるところまで一緒に整えます。</p>
       <p><a class="cta" href="#contact">無料で相談する</a></p>
       <p class="note">2027年1月開業予定。初回のご相談は無料です。</p>
@@ -206,8 +247,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
     </svg>
   </div>
 </section>
-
-<section class="band" id="service">
+<section class="band">
   <div class="in">
     <h2>3つのサービス</h2>
     <p>まずホームページでお店を見つけてもらい、次に数字で効果を確かめ、最後に事務の手間をAIに任せる。必要なところだけを選んで頼めます。</p>
@@ -236,8 +276,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
     </div>
   </div>
 </section>
-
-<section class="band flow" id="flow">
+<section class="band flow">
   <div class="in">
     <h2>AIエージェントでできること：受信メールの整理</h2>
     <p>「受信メールを確認して」と頼むだけで、AIがメールを読み、急ぎのもの、宿題になっているもの、予定として控えるもの、参考に残すものに分け、カレンダーとタスクに登録します。代表が自分の仕事で毎日使っている仕組みを、業種を問わず使える形にしてお届けします。</p>
@@ -250,21 +289,51 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
     <p class="note" style="margin-top:20px">使うカレンダーやメールの種類（Outlook、Googleなど）に合わせて組み立てます。</p>
   </div>
 </section>
-
-<section class="band skills" id="skills">
+<section class="band">
+  <div class="in">
+    <h2>ご依頼の進め方</h2>
+    <ol class="steps">
+      <li><span class="t">無料相談</span>今困っていること、使っている道具、予算をうかがいます。</li>
+      <li><span class="t">ご提案とお見積り</span>何をどこまで作るかと費用を、書面でお出しします。</li>
+      <li><span class="t">試作して確かめる</span>実際の画面や動きを見てもらい、直してから仕上げます。</li>
+      <li><span class="t">公開・導入</span>ホームページの公開、AIエージェントの設定と使い方の説明を行います。</li>
+      <li><span class="t">その後の見直し</span>更新や数字の振り返りを、月ごとにお手伝いします。</li>
+    </ol>
+  </div>
+</section>
+<section class="band price">
+  <div class="in">
+    <h2>料金</h2>
+    <p>料金表は開業に合わせて掲載します。それまでは、ご相談の内容をうかがってお見積りします。</p>
+    <div class="scroll" style="margin-top:20px">
+      <table class="ptable stack">
+        <thead><tr><th>サービス</th><th>費用の形</th><th>料金</th></tr></thead>
+        <tbody>
+          <tr><td>ホームページ制作</td><td>制作費＋月々の保守</td><td>お見積り</td></tr>
+          <tr><td>来店と売上の見える化</td><td>月額</td><td>お見積り</td></tr>
+          <tr><td>業務効率化AIエージェントの導入</td><td>導入費＋月々のサポート</td><td>お見積り</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px">AIのサービスによっては、お客さま側で有料プランの契約が必要になります。必要な場合はご提案の段階でお伝えします。</p>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <h2>よくある質問</h2>
+    <details><summary>パソコンに詳しくなくても大丈夫ですか</summary><p>大丈夫です。設定はこちらで行い、毎日の使い方だけを覚えていただきます。</p></details>
+    <details><summary>メニューだけ、ページの一部だけの更新も頼めますか</summary><p>頼めます。保守の範囲で、メニューや営業時間の変更をお引き受けします。</p></details>
+    <details><summary>AIにお客さまの情報を渡しても大丈夫ですか</summary><p>どの情報をどのサービスに渡すかを事前に決め、契約書に書きます。渡したくない情報は扱わない形で組み立てます。</p></details>
+    <details><summary>対応できる地域はどこですか</summary><p>福岡市内を中心に、対面でうかがいます。オンラインでのご相談もお受けします。</p></details>
+  </div>
+</section>
+</main>
+<main data-view="skills">
+<section class="band skills">
   <div class="in">
     <h2>AI時代に欠かせない4つのスキルと3つの知識</h2>
-    <p>AIが「作る」を担うほど、人の仕事はその前と後に移ります。導入のお手伝いでは、道具を入れるだけでなく、この4つのスキルが現場で身につくように進めます。</p>
+    <p>AIが「作る」を担うほど、人の仕事はその前と後に移ります。導入のお手伝いでは、道具を入れるだけでなく、この4つのスキルが現場で身につくように進めます。トップページの解説動画でも、同じ内容を順に紹介しています。</p>
 
-    <div class="player" aria-label="4つのスキルと3つの知識の解説動画">
-      <div class="stage" id="stage"></div>
-      <div class="ctl">
-        <button type="button" id="vp" aria-label="再生">▶ 再生</button>
-        <button type="button" id="vb" aria-label="前の場面">‹</button>
-        <button type="button" id="vn" aria-label="次の場面">›</button>
-        <span id="vt"></span>
-      </div>
-    </div>
 
     <div class="phase">
       <div class="ph">
@@ -310,40 +379,32 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
     <p class="relearn"><b>学び続けることが前提です。</b>2030年までに、働き手100人のうち59人に学び直しが必要とされています（<a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/digest/">世界経済フォーラム「Future of Jobs Report 2025」</a>）。</p>
   </div>
 </section>
-
-<section class="band" id="steps">
-  <div class="in">
-    <h2>ご依頼の進め方</h2>
-    <ol class="steps">
-      <li><span class="t">無料相談</span>今困っていること、使っている道具、予算をうかがいます。</li>
-      <li><span class="t">ご提案とお見積り</span>何をどこまで作るかと費用を、書面でお出しします。</li>
-      <li><span class="t">試作して確かめる</span>実際の画面や動きを見てもらい、直してから仕上げます。</li>
-      <li><span class="t">公開・導入</span>ホームページの公開、AIエージェントの設定と使い方の説明を行います。</li>
-      <li><span class="t">その後の見直し</span>更新や数字の振り返りを、月ごとにお手伝いします。</li>
-    </ol>
-  </div>
-</section>
-
-<section class="band price" id="price">
-  <div class="in">
-    <h2>料金</h2>
-    <p>料金表は開業に合わせて掲載します。それまでは、ご相談の内容をうかがってお見積りします。</p>
-    <div class="scroll" style="margin-top:20px">
-      <table class="ptable stack">
-        <thead><tr><th>サービス</th><th>費用の形</th><th>料金</th></tr></thead>
-        <tbody>
-          <tr><td>ホームページ制作</td><td>制作費＋月々の保守</td><td>お見積り</td></tr>
-          <tr><td>来店と売上の見える化</td><td>月額</td><td>お見積り</td></tr>
-          <tr><td>業務効率化AIエージェントの導入</td><td>導入費＋月々のサポート</td><td>お見積り</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note" style="margin-top:14px">AIのサービスによっては、お客さま側で有料プランの契約が必要になります。必要な場合はご提案の段階でお伝えします。</p>
-  </div>
-</section>
-
-<section class="band" id="about">
+</main>
+<main data-view="mission">
+<section class="band">
   <div class="in two">
+    <div>
+      <p class="kicker">理念</p>
+      <h2>AIに任せるところと、人が決めるところを分ける</h2>
+      <p>AIが文章や資料を作る時代でも、何を解決したいのかを決め、出てきたものを確かめ、使うかどうかを決めるのは人です。SNエージェントサポートは、お店や会社の方がその役割を担えるように、道具の導入と使い方の定着を一緒に進めます。</p>
+      <p class="note">理念の言葉は、開業に合わせて改めて掲載します。</p>
+    </div>
+    <div>
+      <h2>大切にしていること</h2>
+      <ul class="promise">
+        <li>お預かりした情報の扱いは、契約書に書いてからお引き受けします。</li>
+        <li>できるものは、お客さまのパソコンの中だけで動く形にします。</li>
+        <li>AIの判断をそのまま使わず、最後は人が確かめる流れにします。</li>
+        <li>専門用語を使わずに、使い方を説明します。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<main data-view="profile">
+<section class="band">
+  <div class="in">
+    <p class="kicker">会社概要</p>
     <div>
       <h2>事業者情報</h2>
       <table class="ptable">
@@ -357,29 +418,11 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
         </tbody>
       </table>
     </div>
-    <div>
-      <h2>お約束</h2>
-      <ul class="promise">
-        <li>お預かりした情報の扱いは、契約書に書いてからお引き受けします。</li>
-        <li>できるものは、お客さまのパソコンの中だけで動く形にします。</li>
-        <li>AIの判断をそのまま使わず、最後は人が確かめる流れにします。</li>
-        <li>専門用語を使わずに、使い方を説明します。</li>
-      </ul>
-    </div>
   </div>
 </section>
-
-<section class="band" style="padding-top:0">
-  <div class="in">
-    <h2>よくある質問</h2>
-    <details><summary>パソコンに詳しくなくても大丈夫ですか</summary><p>大丈夫です。設定はこちらで行い、毎日の使い方だけを覚えていただきます。</p></details>
-    <details><summary>メニューだけ、ページの一部だけの更新も頼めますか</summary><p>頼めます。保守の範囲で、メニューや営業時間の変更をお引き受けします。</p></details>
-    <details><summary>AIにお客さまの情報を渡しても大丈夫ですか</summary><p>どの情報をどのサービスに渡すかを事前に決め、契約書に書きます。渡したくない情報は扱わない形で組み立てます。</p></details>
-    <details><summary>対応できる地域はどこですか</summary><p>福岡市内を中心に、対面でうかがいます。オンラインでのご相談もお受けします。</p></details>
-  </div>
-</section>
-
-<section class="band hero" id="contact">
+</main>
+<main data-view="contact">
+<section class="band hero">
   <div class="in two">
     <div>
       <h2>お問い合わせ</h2>
@@ -400,6 +443,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
     </form>
   </div>
 </section>
+</main>
 
 <footer class="band" style="padding-block:28px">
   <div class="in">
@@ -408,6 +452,17 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
   </div>
 </footer>
 
+<script>
+{
+  const views=[...document.querySelectorAll('main[data-view]')],links=[...document.querySelectorAll('nav a')];
+  const alias={top:'home',service:'business',flow:'business',steps:'business',price:'business',about:'profile'};
+  const go=()=>{let h=location.hash.slice(1);h=alias[h]||h;if(!views.some(v=>v.dataset.view===h))h='home';
+    views.forEach(v=>v.hidden=v.dataset.view!==h);
+    links.forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+    window.scrollTo(0,0)};
+  addEventListener('hashchange',go);go();
+}
+</script>
 <script>
 {
   const S=[
