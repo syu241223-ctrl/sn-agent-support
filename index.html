@@ -36,8 +36,7 @@ body:not(.v-home) #bg{opacity:.35}body:not(.v-home) .cap{opacity:0}
 .cap .w{font-family:"Noto Serif JP",serif;font-weight:900;font-size:clamp(24px,3.6vw,52px);line-break:strict;line-height:1.3;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6)}
 .cap .w .seg{display:inline-block;white-space:nowrap}.cap .w .seg span{display:inline-block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
 .cap .k{display:inline-block;margin-top:12px;font-weight:800;font-size:clamp(13px,1.4vw,16px);color:#fff;background:rgba(255,79,167,.85);border-radius:999px;padding:3px 14px}
-.cap.out .w .seg span,.cap.out .k,.cap.out .ch{opacity:0;transition:opacity .5s}
-.cap .ch{display:inline-block;font-family:"Noto Serif JP",serif;font-weight:900;font-size:clamp(15px,1.6vw,20px);color:#fff;border:1.5px solid rgba(255,255,255,.75);border-radius:50%;width:2.1em;height:2.1em;line-height:2em;margin-bottom:12px;animation:rise .8s both}
+.cap.out .w .seg span,.cap.out .k{opacity:0;transition:opacity .5s}
 .cap[data-ch=ki] .k{background:rgba(70,98,120,.9)}
 .cap[data-ch=ki] .w{color:#dfe8ee;letter-spacing:.04em}
 .cap[data-ch=sho] .k{background:rgba(31,150,180,.9)}
@@ -370,13 +369,13 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betwee
     {w:'家族と、同じ食卓を囲む。',k:'暮らしの時間を取り戻す',c:'ten'},
     {w:'人が決めて、AIが運ぶ。そんな街へ。',k:'SNエージェントサポート',c:'ketsu'}
   ];
-  const ST=[0,7,11.3,15.9,20.1,25.6,31],CH={ki:['起',70],sho:['承',28],ten:['転',45],ketsu:['結',60]},NB=B.length,shade=document.getElementById('shade'),cap=document.getElementById('cap'),vp=document.getElementById('vp'),vid=document.getElementById('bg');
+  const ST=[0,8.6,12.5,16.1,19.3,26.2,30.65],DL={ki:70,sho:28,ten:45,ketsu:60},NB=B.length,shade=document.getElementById('shade'),cap=document.getElementById('cap'),vp=document.getElementById('vp'),vid=document.getElementById('bg');
   const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let shown=-1;
-  const caption=b=>{if(b===shown)return;const nc=B[b].c,newCh=shown<0||B[shown].c!==nc;shown=b;const had=cap.innerHTML!=='';cap.classList.add('out');shade.dataset.ch=nc;
-    const [mark,dl]=CH[nc];
-    setTimeout(()=>{cap.classList.remove('out');cap.dataset.ch=nc;let j=0;cap.innerHTML=`${newCh?`<div class="ch">${mark}</div>`:''}<div class="w">${B[b].w.match(/[^、。]+[、。]?/g).map(seg=>`<span class="seg">${[...seg].map(c=>`<span style="animation-delay:${(j++)*dl}ms">${esc(c)}</span>`).join('')}</span>`).join('')}</div><div class="k">${esc(B[b].k)}</div>`},had?450:0)};
+  const caption=b=>{if(b===shown)return;const nc=B[b].c;shown=b;const had=cap.innerHTML!=='';cap.classList.add('out');shade.dataset.ch=nc;
+    const dl=DL[nc];
+    setTimeout(()=>{cap.classList.remove('out');cap.dataset.ch=nc;let j=0;cap.innerHTML=`<div class="w">${B[b].w.match(/[^、。]+[、。]?/g).map(seg=>`<span class="seg">${[...seg].map(c=>`<span style="animation-delay:${(j++)*dl}ms">${esc(c)}</span>`).join('')}</span>`).join('')}</div><div class="k">${esc(B[b].k)}</div>`},had?450:0)};
   const beat=t=>{let b=0;ST.forEach((s,i)=>{if(t+.15>=s)b=i});return b};
   const sync=()=>caption(beat(vid.currentTime||0));
   vid.addEventListener('timeupdate',sync);vid.addEventListener('seeked',sync);
@@ -384,7 +383,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betwee
   vid.addEventListener('play',setBtn);vid.addEventListener('pause',setBtn);
   vp.addEventListener('click',()=>{if(vid.paused)vid.play().catch(()=>{});else vid.pause()});
   const t0=+new URLSearchParams(location.search).get('t');
-  if(still||t0){vid.removeAttribute('autoplay');vid.pause();const go=()=>{vid.currentTime=still?36:t0;sync()};if(vid.readyState>=1)go();vid.addEventListener('loadeddata',go,{once:true})}
+  if(still||t0){vid.removeAttribute('autoplay');vid.pause();const go=()=>{vid.currentTime=still?40:t0;sync()};if(vid.readyState>=1)go();vid.addEventListener('loadeddata',go,{once:true})}
   else{vid.play().catch(()=>{});}
   caption(still?NB-1:0);setBtn();
 }
