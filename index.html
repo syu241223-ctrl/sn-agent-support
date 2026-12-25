@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SNエージェントサポート｜福岡市のホームページ制作・AIエージェント導入支援</title>
-<meta name="claude:search" content="個人事業のホームページ。福岡市の飲食店や小さな会社に向けて、ホームページ制作、来店と売上の見える化、業務効率化AIエージェントの導入支援を紹介する。トップは画面全体の立体動画で、夜遅くまで事務に追われる店の人の手間を紙の鳥になったAIが運び、人が任せ方を決めて確かめ、明るいうちに家族のもとへ帰れる朝の町までを描く。メニューから業務案内、AI時代のスキル、理念、会社概要、お問い合わせに切り替える。夜の色の会社サイト、ランディングページ。">
+<meta name="claude:search" content="個人事業のホームページ。福岡市の飲食店や小さな会社に向けて、ホームページ制作、来店と売上の見える化、業務効率化AIエージェントの導入支援を紹介する。トップは画面全体の実写の動画で、夜遅くまで事務に追われる人から始まり、AIに任せる作業と人が決めて確かめる作業を経て、明るいうちに帰って家族と過ごし、住宅の町を見渡す場面までを描く。メニューから業務案内、AI時代のスキル、理念、会社概要、お問い合わせに切り替える。夜の色の会社サイト、ランディングページ。">
 <meta name="description" content="SNエージェントサポートは、福岡市の飲食店・小売店・小さな会社向けに、ホームページ制作、来店と売上の見える化、業務効率化AIエージェントの導入を支援する個人事業です。">
 <link rel="canonical" href="https://syu241223-ctrl.github.io/sn-agent-support/">
 <meta property="og:type" content="website">
@@ -27,9 +27,9 @@ h2{font-size:clamp(26px,3.4vw,40px);margin-bottom:.5em}
 h3{font-size:20px;margin-bottom:.35em}
 p{margin:0 0 1em;max-width:40em}
 a{color:inherit}
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
-#sky{position:fixed;inset:0;z-index:0;background:linear-gradient(#050d12,#0b1920 55%,#13262e)}
-#dawn{position:fixed;inset:0;z-index:0;background:linear-gradient(#7fb8d6 0%,#f6c99a 55%,#f39a7a 75%,#2a3f4a);opacity:0}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;object-fit:cover;background:#0b1920}
+#sky{position:fixed;inset:0;z-index:0;background:#0b1920}
+#shade{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(11,25,32,.55),rgba(11,25,32,0) 22%,rgba(11,25,32,0) 55%,rgba(11,25,32,.75))}
 body:not(.v-home) #bg{opacity:.35}body:not(.v-home) .cap{opacity:0}
 #bg{transition:opacity .8s}
 .cap{position:fixed;left:0;right:0;bottom:0;z-index:1;pointer-events:none;padding:0 max(5vw,16px) 9vh;text-align:center;transition:opacity .8s}
@@ -121,8 +121,9 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betwee
 </head>
 <body class="v-home">
 
-<div id="sky" aria-hidden="true"></div><div id="dawn" aria-hidden="true"></div>
-<canvas id="bg" aria-hidden="true"></canvas>
+<div id="sky" aria-hidden="true"></div>
+<video id="bg" muted playsinline autoplay loop preload="auto" poster="media/story-poster.jpg" aria-hidden="true"><source src="media/story-480.mp4" type="video/mp4" media="(max-width: 700px)"><source src="media/story-720.mp4" type="video/mp4"></video>
+<div id="shade" aria-hidden="true"></div>
 <div class="cap" id="cap" aria-hidden="true"></div>
 
 <header>
@@ -328,10 +329,9 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betwee
 </main>
 
 <footer>
-  <div class="in"><span>SNエージェントサポート　福岡市</span><span>© 2026 SNエージェントサポート</span></div>
+  <div class="in"><span>SNエージェントサポート　福岡市</span><span>背景の映像：<a href="https://pixabay.com/ja/service/license-summary/" rel="noopener">Pixabay</a>の素材を編集</span><span>© 2026 SNエージェントサポート</span></div>
 </footer>
 
-<script src="three.min.js"></script>
 <script>
 {
   /* 画面の切り替え */
@@ -347,140 +347,32 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betwee
   /* 問い合わせフォーム */
   document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('msg').textContent='送信の受け付けは開業に合わせて始めます。まだ送信されていません。'});
 
-  /* 背景の動画：日常の困りごとから、家族と過ごせる明日まで */
+  /* 背景の動画：日常の困りごとから、家族と過ごせる明日まで（実写） */
   const B=[
     {w:'今夜も、事務が終わらない。',k:'毎日の手間'},
     {w:'手間のかかる事務を、AIが引き受ける。',k:'作る：文章・画像・コード・調査'},
     {w:'何を任せるかは、人が決める。',k:'作る前：問いを立てる・任せ方を決める'},
     {w:'届いたものを確かめ、使うかを決める。',k:'作った後：確かめる・自分で決める'},
     {w:'今日は、明るいうちに帰れた。',k:'空いた時間を、大切な人と'},
+    {w:'家族と、同じ食卓を囲む。',k:'暮らしの時間を取り戻す'},
     {w:'人が決めて、AIが運ぶ。そんな町へ。',k:'SNエージェントサポート'}
   ];
-  const LEN=6,NB=B.length,cap=document.getElementById('cap'),vp=document.getElementById('vp'),dawn=document.getElementById('dawn');
+  const LEN=6,NB=B.length,cap=document.getElementById('cap'),vp=document.getElementById('vp'),vid=document.getElementById('bg');
   const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let shown=-1;
   const caption=b=>{if(b===shown)return;shown=b;const had=cap.innerHTML!=='';cap.classList.add('out');
     setTimeout(()=>{cap.classList.remove('out');let j=0;cap.innerHTML=`<div class="w">${B[b].w.match(/[^、。]+[、。]?/g).map(seg=>`<span class="seg">${[...seg].map(c=>`<span style="animation-delay:${(j++)*45}ms">${esc(c)}</span>`).join('')}</span>`).join('')}</div><div class="k">${esc(B[b].k)}</div>`},had?450:0)};
-  const T3=window.THREE,cv=document.getElementById('bg');
-  if(!T3){caption(NB-1);dawn.style.opacity=1;vp.hidden=true}else{
-  const small=innerWidth<700;
-  const R=new T3.WebGLRenderer({canvas:cv,antialias:!small,alpha:true});
-  R.setPixelRatio(Math.min(devicePixelRatio||1,small?1.25:1.5));
-  const scene=new T3.Scene(),cam=new T3.PerspectiveCamera(50,1,.5,600);
-  scene.fog=new T3.Fog(0x0b1920,60,220);
-  const hemi=new T3.HemisphereLight(0x7fd0e6,0x0b1920,.55);scene.add(hemi);
-  const sun=new T3.DirectionalLight(0xbfe3ee,.5);sun.position.set(-40,60,30);scene.add(sun);
-  const lamp=new T3.PointLight(0xff4fa7,0,60,2);lamp.position.set(2.9,4,36);scene.add(lamp);
-  const desk=new T3.PointLight(0xf3c98a,1.6,16,2);desk.position.set(3,4,37);scene.add(desk);
-  const porch=new T3.PointLight(0xf3c98a,1.4,14,2);porch.position.set(-3,4,52);scene.add(porch);
-  const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?68:50;cam.updateProjectionMatrix()};
-  let redraw=()=>{};
-  const ro=new ResizeObserver(()=>{size();redraw()});ro.observe(document.documentElement);size();
-  const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T3.CanvasTexture(c);t.anisotropy=4;return t};
-  const lam=c=>new T3.MeshLambertMaterial({color:c});
-  /* 地面と道 */
-  const ground=new T3.Mesh(new T3.PlaneGeometry(600,600),lam(0x14242b));ground.rotation.x=-Math.PI/2;scene.add(ground);
-  const road=new T3.Mesh(new T3.PlaneGeometry(9,600),lam(0x1d3038));road.rotation.x=-Math.PI/2;road.position.y=.02;scene.add(road);
-  /* 町並み */
-  const winT=tex(64,128,(g,w,h)=>{g.fillStyle='#1b2c33';g.fillRect(0,0,w,h);for(let y=6;y<h-6;y+=14)for(let x=6;x<w-6;x+=14){g.fillStyle=Math.random()<.45?'#f3c98a':'#24363e';g.fillRect(x,y,8,9)}});
-  winT.wrapS=winT.wrapT=T3.RepeatWrapping;
-  const blds=[],grid=small?4:5;
-  for(let gx=-grid;gx<=grid;gx++)for(let gz=-grid;gz<=grid;gz++){if(gx===0)continue;
-    const h=5+Math.random()*(Math.abs(gx)<2&&gz>-1?10:22),w=5+Math.random()*2.5,d=5+Math.random()*2.5;
-    const t=winT.clone();t.needsUpdate=true;t.repeat.set(1,h/10);
-    const m=new T3.MeshLambertMaterial({color:0x2a3d45,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.9});
-    const b=new T3.Mesh(new T3.BoxGeometry(w,h,d),m);b.position.set(gx*10+(gx>0?-2:2),h/2,gz*10);scene.add(b);blds.push({b,h,m})}
-  /* 店の机と書類の山 */
-  const deskM=new T3.Mesh(new T3.BoxGeometry(3,1.2,1.6),lam(0x5a3b28));deskM.position.set(3.4,.6,37);scene.add(deskM);
-  const pile=new T3.Group();for(let k=0;k<7;k++){const p=new T3.Mesh(new T3.BoxGeometry(1+Math.random()*.4,.28,.8),lam(0xfbfbf2));p.position.set(3.2+(Math.random()-.5)*.6,1.35+k*.3,37+(Math.random()-.5)*.3);p.rotation.y=(Math.random()-.5)*.5;pile.add(p)}scene.add(pile);
-  /* 家族（親・子ども・家で待つ人） */
-  const fig=(c,s)=>{const g=new T3.Group();const b=new T3.Mesh(new T3.CylinderGeometry(.55,.8,2.2,16),lam(c));b.position.y=1.1;
-    const h=new T3.Mesh(new T3.SphereGeometry(.55,16,12),lam(0xf3c9a0));h.position.y=2.8;g.add(b,h);g.scale.setScalar(s);scene.add(g);return g};
-  const parent=fig(0xff4fa7,1),child=fig(0x7fd0e6,.62),partner=fig(0xf3c9a0,.95);
-  const glow=new T3.Mesh(new T3.SphereGeometry(.35,12,10),new T3.MeshBasicMaterial({color:0xffffff}));glow.position.set(.9,3.4,0);parent.add(glow);
-  /* 光の道と確かめる輪 */
-  const curve=new T3.CatmullRomCurve3([new T3.Vector3(3,3.4,36),new T3.Vector3(-6,14,20),new T3.Vector3(4,26,0),new T3.Vector3(-4,34,-24),new T3.Vector3(12,46,-70)]);
-  const pathM=new T3.MeshBasicMaterial({color:0xff4fa7,transparent:true,opacity:0});
-  scene.add(new T3.Mesh(new T3.TubeGeometry(curve,120,.18,8,false),pathM));
-  const RP=.58,ringM=new T3.MeshBasicMaterial({color:0x7fd0e6,transparent:true,opacity:0});
-  const ring=new T3.Mesh(new T3.TorusGeometry(5,.22,10,64),ringM);ring.position.copy(curve.getPoint(RP));ring.lookAt(curve.getPoint(RP+.02));scene.add(ring);
-  /* 店先の看板（最後に灯る） */
-  const signDraw=[
-    ['本日のメニュー',g=>{g.fillStyle='#13242e';['日替わり定食','ごまさば','もつ鍋','季節の天ぷら'].forEach((x,i)=>{g.fillText(x,24,120+i*56);g.fillRect(24,132+i*56,300,3)})}],
-    ['今日の予定',g=>{g.fillStyle='#13242e';['10:00 仕入れ','14:00 打合せ','17:00 予約3件','18:30 家族と夕食'].forEach((x,i)=>g.fillText(x,24,120+i*56))}],
-    ['今月の来店',g=>{[90,140,120,190,230].forEach((v,i)=>{g.fillStyle=i===4?'#ff4fa7':'#7fd0e6';g.fillRect(30+i*62,330-v,40,v)})}],
-    ['受信メール',g=>{[['急ぎ','#ff4fa7'],['宿題','#f3a35e'],['予定','#7fd0e6'],['参考','#a9bcc4']].forEach(([x,c],i)=>{g.fillStyle=c;g.fillRect(24,96+i*58,26,26);g.fillStyle='#13242e';g.fillText(x+'　'+(3-i%3)+'件',64,118+i*58)})}]
-  ];
-  const signs=signDraw.map(([title,f],i)=>{const t=tex(360,360,(g,w,h)=>{g.fillStyle='#fbfbf2';g.fillRect(0,0,w,h);g.fillStyle='#ff4fa7';g.fillRect(0,0,w,64);g.fillStyle='#fff';g.font='900 32px "Noto Sans JP",sans-serif';g.fillText(title,24,44);g.font='700 28px "Noto Sans JP",sans-serif';f(g)});
-    const s=new T3.Mesh(new T3.PlaneGeometry(8,8),new T3.MeshBasicMaterial({map:t,transparent:true}));
-    const side=i%2?1:-1;s.position.set(side*7.5,9+(i>1?3:0),34-(i>>1)*14);s.rotation.y=-side*.6;s.scale.setScalar(.001);scene.add(s);return s});
-  /* 紙の鳥 */
-  const N=small?70:140,wingG=new T3.BufferGeometry();
-  wingG.setAttribute('position',new T3.Float32BufferAttribute([0,0,-.9, 0,0,.9, 1.6,0,.1],3));wingG.computeVertexNormals();
-  const paperM=new T3.MeshLambertMaterial({color:0xfbfbf2,emissive:0x445560,side:T3.DoubleSide});
-  const redM=new T3.MeshLambertMaterial({color:0xff4fa7,emissive:0x661033,side:T3.DoubleSide});
-  const birds=Array.from({length:N},(_,i)=>{const g=new T3.Group(),l=new T3.Mesh(wingG,paperM),r=new T3.Mesh(wingG,paperM);r.scale.x=-1;g.add(l,r);scene.add(g);
-    return {g,l,r,rej:i%9===4,off:new T3.Vector3((Math.random()-.5)*3,(Math.random()-.5)*2,(Math.random()-.5)*3),
-      rest:new T3.Vector3(3.2+(Math.random()-.5)*1.2,1.4+Math.random()*2,37+(Math.random()-.5)*.8),ry:Math.random()*6.28,ph:Math.random()*6.28}});
-  const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
-  const V=()=>new T3.Vector3(),tmp=V(),tmp2=V();
-  const pose=(b,o,i,T,out)=>{
-    if(b===0)return out.copy(o.rest);
-    if(b===1){const a=i*2.399+T*.7,r=6+(i%7)*2.6;return out.set(Math.cos(a)*r,12+(i%11)*1.7+Math.sin(T*1.3+i)*1.2,Math.sin(a)*r+20)}
-    const p=((i/N)+T*.045)%1;
-    if(b===2)return out.copy(curve.getPoint(p*.95)).add(o.off);
-    if(b===3){out.copy(curve.getPoint(p*.95)).add(o.off);if(o.rej&&p>RP){const f=(p-RP)*60;out.y-=f;out.x+=f*.3*(i%2?1:-1)}return out}
-    if(b===4){const a=i*2.399;return out.set(Math.cos(a)*(30+(i%13)*6),55+(i%17)*3,-130-(i%9)*10)}
-    const a=i*2.399+T*.25,r=20+(i%13)*4;return out.set(Math.cos(a)*r,34+(i%17)*2+Math.sin(T+i)*2,Math.sin(a)*r-10)};
-  /* 場面ごとのカメラと明るさ */
-  const C=[[-6,6,50,3,2.6,37],[28,30,58,0,16,14],[-34,34,44,0,24,-4],[14,36,26,0,30,-8],[3.5,6.5,64,-.8,2,45],[0,24,96,0,12,10]];
-  const K={dawn:[0,0,0,0,.7,1],path:[0,0,1,1,0,0],ring:[0,0,0,1,0,0],sign:[0,0,0,0,0,1],pile:[1,0,0,0,0,0],desk:[1,1,.6,.6,0,0]};
-  const val=(k,b,nb,e)=>K[k][b]+(K[k][nb]-K[k][b])*e;
-  const lerp=(a,b,t)=>a+(b-a)*t,look=V(),camP=V(),pa=V(),pb=V();
-  const nightFog=new T3.Color(0x0b1920),dawnFog=new T3.Color(0xf6c99a);
-  /* 家族の立ち位置（場面ごと） */
-  const FP=[[[3,0,38.6],[-2.5,0,51],[-4,0,52.5]],[[3,0,38.6],[-2.5,0,51],[-4,0,52.5]],[[1.6,0,36],[-2.5,0,51],[-4,0,52.5]],[[1.6,0,36],[-2.5,0,51],[-4,0,52.5]],[[0,0,46],[-.8,0,47],[-2.4,0,49]],[[-.4,0,47],[-1.4,0,47.6],[-2.6,0,47.2]]];
-  const fam=[parent,child,partner];
-  let acc=0,playing=!still,raf=0,lastNow=0;
-  const frame=T=>{
-    const u=T%(LEN*NB),b=Math.floor(u/LEN),tb=u-b*LEN,nb=(b+1)%NB,e=sm((tb-LEN+1.5)/1.5);
-    caption(e>.5?nb:b);
-    const c0=C[b],c1=C[nb],dr=Math.sin(T*.15)*(b===4||b===0?.8:2.5);
-    camP.set(lerp(c0[0],c1[0],e)+dr,lerp(c0[1],c1[1],e),lerp(c0[2],c1[2],e));look.set(lerp(c0[3],c1[3],e),lerp(c0[4],c1[4],e),lerp(c0[5],c1[5],e));
-    if(b===4&&e===0)camP.z-=sm(tb/LEN)*4;
-    cam.position.copy(camP);cam.lookAt(look);
-    const dawnK=val('dawn',b,nb,e);dawn.style.opacity=dawnK.toFixed(3);
-    scene.fog.color.copy(nightFog).lerp(dawnFog,dawnK);
-    hemi.intensity=.55+dawnK*.6;sun.intensity=.5+dawnK*.9;sun.color.setHex(dawnK>.3?0xffd2a8:0xbfe3ee);
-    blds.forEach(o=>o.m.emissiveIntensity=.9-dawnK*.7);
-    const pk=val('path',b,nb,e);pathM.opacity=.85*pk;lamp.intensity=2.5*pk;glow.visible=pk>.05;
-    ringM.opacity=.9*val('ring',b,nb,e);ring.rotation.z=T*.8;
-    desk.intensity=1.6*val('desk',b,nb,e);porch.intensity=1.4*(1-dawnK*.8);
-    const pl=val('pile',b,nb,e);pile.scale.set(1,Math.max(.001,pl),1);pile.visible=pl>.01;
-    const sg=val('sign',b,nb,e);signs.forEach((s,i)=>s.scale.setScalar(Math.max(.001,sm((sg*1.6)-i*.15))));
-    /* 家族：場面4で親が帰り、子どもが駆け寄る */
-    const SP=x=>x===4?FP[3]:FP[x],q=sm(tb/(LEN-1.5));
-    fam.forEach((f,k)=>{pa.set(...SP(b)[k]).lerp(pb.set(...FP[b][k]),q);pb.set(...SP(nb)[k]);f.position.copy(pa).lerp(pb,e);
-      const moving=b===4&&tb<LEN-1.5;f.position.y=moving?Math.abs(Math.sin(T*(k===1?14:9)))*(k===1?.35:.18):0;
-      f.rotation.y=k===0?(b>=4?Math.PI*.9:Math.PI*.5):(b>=4?0:Math.PI*.1)});
-    birds.forEach((o,i)=>{pose(b,o,i,T,tmp);pose(nb,o,i,T,tmp2);const pos=tmp.lerp(tmp2,e);
-      const prev=o.g.position.clone();o.g.position.copy(pos);
-      const flying=!(b===0&&e<.15),fl=flying?Math.sin(T*11+o.ph)*.8:0;
-      o.l.rotation.z=fl;o.r.rotation.z=-fl;
-      if(flying&&prev.distanceToSquared(pos)>1e-4){o.g.lookAt(prev.lerp(pos,2));o.g.rotateY(-Math.PI/2)}else if(!flying)o.g.rotation.set(0,o.ry,0);
-      o.g.visible=!(b===0&&e<.05);
-      const red=o.rej&&b===3&&((i/N+T*.045)%1)>RP;o.l.material=o.r.material=red?redM:paperM});
-    R.render(scene,cam)};
-  const loop=now=>{acc+=(now-(lastNow||now))/1000;lastNow=now;frame(acc);if(playing)raf=requestAnimationFrame(loop)};
-  const start=()=>{cancelAnimationFrame(raf);lastNow=0;raf=requestAnimationFrame(loop)};
-  if(still){acc=LEN*5+2.5;frame(acc)}else start();
-  const setPlay=v=>{playing=v;vp.textContent=v?'❚❚':'▶';vp.setAttribute('aria-label',v?'背景の動画を一時停止':'背景の動画を再生');if(v)start()};
-  setPlay(playing);
-  vp.addEventListener('click',()=>setPlay(!playing));
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else if(playing)start()});
-  redraw=()=>{if(!playing)frame(acc)};
-  }
+  const beat=t=>Math.max(0,Math.min(NB-1,Math.floor((t-.4)/LEN)));
+  const sync=()=>caption(beat(vid.currentTime||0));
+  vid.addEventListener('timeupdate',sync);vid.addEventListener('seeked',sync);
+  const setBtn=()=>{const p=!vid.paused;vp.textContent=p?'❚❚':'▶';vp.setAttribute('aria-label',p?'背景の動画を一時停止':'背景の動画を再生')};
+  vid.addEventListener('play',setBtn);vid.addEventListener('pause',setBtn);
+  vp.addEventListener('click',()=>{if(vid.paused)vid.play().catch(()=>{});else vid.pause()});
+  const t0=+new URLSearchParams(location.search).get('t');
+  if(still||t0){vid.removeAttribute('autoplay');vid.pause();const go=()=>{vid.currentTime=still?38:t0;sync()};if(vid.readyState>=1)go();else vid.addEventListener('loadedmetadata',go,{once:true})}
+  else{vid.play().catch(()=>{});}
+  caption(still?NB-1:0);setBtn();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
