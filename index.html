@@ -274,16 +274,16 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betwee
     <div class="panel">
       <p class="kicker">理念</p>
       <ul class="tags"><li>福岡市</li><li>飲食店・小売店</li><li>士業・小さな会社</li></ul>
-      <h2 style="font-size:clamp(30px,4.6vw,52px)">お店と小さな会社の、毎日の手間をAIで減らします。</h2>
-      <p style="margin-top:16px">ホームページ作りから、メールや予定の整理を手伝うAIエージェントの導入まで、ひとりで相談に乗り、使えるところまで一緒に整えます。道具を入れるだけでなく、AIを使いこなす力が現場に残るように進めます。</p>
+      <h2 style="font-size:clamp(30px,4.6vw,52px)"><span style="display:inline-block">事務は</span><span style="display:inline-block">AIエージェントに。</span><br><span style="display:inline-block">時間は、</span><span style="display:inline-block">大切な人に。</span></h2>
+      <p style="margin-top:16px">福岡のお店と小さな会社の、毎日の手間を減らします。ホームページ作りから、メールや予定の整理を手伝うAIエージェントの導入まで、ひとりで相談に乗り、使えるようになるまで一緒に整えます。道具を入れて終わりにせず、使いこなす力がお店や会社に残るように進めます。浮いた時間が家族に、そして街に広がっていくことを目指します。</p>
       <div class="btns"><a class="cta" href="#contact">無料で相談する</a><a class="cta ghost" href="#business">業務案内を見る</a></div>
       <p class="note" style="margin:0">2027年1月開業予定。初回のご相談は無料です。</p>
     </div>
   </div>
   <div class="in two">
     <section class="panel">
-      <h2>AIに任せるところと、人が決めるところを分ける</h2>
-      <p>AIが文章や資料を作る時代でも、何を解決したいのかを決め、出てきたものを確かめ、使うかどうかを決めるのは人です。SNエージェントサポートは、お店や会社の方がその役割を担えるように、道具の導入と使い方の定着を一緒に進めます。</p>
+      <h2>任せるのはAI、決めるのは人。</h2>
+      <p>AIが文章や資料を作れるようになっても、何を解決したいかを決め、仕上がりを確かめ、使うかどうかを決めるのは人です。SNエージェントサポートは、お店や会社の方がその役割を担えるように、道具の導入と使い方の定着を一緒に進めます。</p>
       <p class="note" style="margin:0">理念の言葉は、開業に合わせて改めて掲載します。</p>
     </section>
     <section class="panel">
@@ -362,12 +362,12 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betwee
   /* 背景の動画：日常の困りごとから、家族と過ごせる明日まで（実写） */
   const B=[
     {w:'今夜も、仕事が終わらない。',k:'毎日の手間',c:'ki'},
-    {w:'手間のかかる事務を、AIが引き受ける。',k:'作る：文章・画像・コード・調査',c:'sho'},
-    {w:'何を任せるかは、人が決める。',k:'作る前：問いを立てる・任せ方を決める',c:'sho'},
-    {w:'届いたものを確かめ、使うかを決める。',k:'作った後：確かめる・自分で決める',c:'sho'},
-    {w:'今日は、明るいうちに帰れた。',k:'空いた時間を、大切な人と',c:'ten'},
-    {w:'家族と、同じ食卓を囲む。',k:'暮らしの時間を取り戻す',c:'ten'},
-    {w:'人が決めて、AIが運ぶ。そんな街へ。',k:'SNエージェントサポート',c:'ketsu'}
+    {w:'くり返しの事務は、AIエージェントへ。',k:'文章・資料・調べものを、すばやく形に',c:'sho'},
+    {w:'何を任せるかは、あなたが決める。',k:'任せる前に、目的と分担を決める',c:'sho'},
+    {w:'仕上がりを見て、使うかを決める。',k:'できたものを確かめ、責任を持って使う',c:'sho'},
+    {w:'今日は、明るいうちに帰れた。',k:'空いた時間は、待っている人のもとへ',c:'ten'},
+    {w:'今夜は、家族みんなで食卓を。',k:'いちばん大切な時間を、取り戻す',c:'ten'},
+    {w:'ひとつの家族から、街じゅうの笑顔へ。',k:'SNエージェントサポート',c:'ketsu'}
   ];
   const ST=[0,8.6,12.5,16.1,19.3,26.15,30.6],DL={ki:70,sho:28,ten:45,ketsu:60},NB=B.length,shade=document.getElementById('shade'),cap=document.getElementById('cap'),vp=document.getElementById('vp'),vid=document.getElementById('bg');
   const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
