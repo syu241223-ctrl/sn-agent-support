@@ -126,6 +126,8 @@ textarea{min-height:130px;resize:vertical}
 #msg{margin:0;font-weight:800;color:var(--sand)}
 footer{position:relative;z-index:2;background:rgba(11,25,32,.95);border-top:1px solid var(--line);font-size:14px;padding:24px max(5vw,16px)}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+footer .rights{margin:12px 0 0;font-size:13px;color:var(--soft)}
+@media(max-width:820px){footer{padding-bottom:84px}}
 @media(prefers-reduced-motion:reduce){.cap .w .seg span{animation:none}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
 </style>
@@ -342,6 +344,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betwee
 
 <footer>
   <div class="in"><span>SNエージェントサポート　福岡市</span><span>背景の映像：<a href="https://pixabay.com/ja/service/license-summary/" rel="noopener">Pixabay</a>の素材を編集</span><span>© 2026 SNエージェントサポート</span></div>
+  <p class="rights">当サイトの文章・画面のデザイン・プログラムの無断転載・複製・改変・再配布を禁じます。引用など法令で認められる場合を除きます。背景の映像の素材など、第三者が権利を持つものは、それぞれの利用条件に従います。</p>
 </footer>
 
 <script>
